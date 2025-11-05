@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "JobScrape Assistant",
+  "version": "0.0.0",
+  "description": "Scrape job listings, extract fields with LLM, save to Google Sheets and autofill forms.",
+  "icons": { "64": "favicon.png" },
+
+  "permissions": ["activeTab", "storage", "<all_urls>", "identity"],
+
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": false
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["*://*/*"],
+      "js": ["content_script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "action": {
+    "default_popup": "index.html"
+  },
+
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}
